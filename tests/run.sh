@@ -7,7 +7,7 @@
 set -uo pipefail
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-cd "$here/.."
+cd "$here/.." || exit 1
 
 mapfile -t tests < <(find tests -type f -name '*.test.sh' | sort)
 
