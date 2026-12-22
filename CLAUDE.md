@@ -13,6 +13,7 @@ Guidance for agents working in this repository.
     - `tests/readme.test.sh`: `README.md` has the expected title.
     - `tests/dockerfile.test.sh`: the `Dockerfile` keeps the `deploy-preview` contract (listens on and exposes 3000, `REPO`/`BRANCH` build args, identifying page).
     - `tests/runner.test.sh`: self-test of `tests/run.sh` in scratch repos (fails on an empty suite, fails when any test fails, passes when all pass).
+    - `tests/claude-md.test.sh`: this file exists and names the test, lint and format commands (onboarding audit point (b)). Keep it passing if you edit this file.
   - The runner fails if no test files are found, so the suite can never pass empty. Add new checks as `tests/<name>.test.sh`. CI runs this same command via `.github/workflows/tests.yml` (job `tests`), which is a required status check on `main`.
 - **Lint:** `bash tests/lint.sh`
   - Runs [`shellcheck`](https://www.shellcheck.net/) over every shell script in `tests/`. The `tests` CI job runs it after the test suite, so a shellcheck finding fails the required check; run it locally before pushing shell changes. `shellcheck` is preinstalled on GitHub `ubuntu-latest` runners.
